@@ -1,1 +1,4 @@
-Django>=4.2,<5.0
+# 4 лаб: зависимости для хостинга
+Django>=5.0,<6.2
+gunicorn
+whitenoise

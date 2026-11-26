@@ -1,0 +1,27 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<h1>Редактировать книгу</h1>
+
+<!-- 4 лаб: форма редактирования. Поля уже заполнены текущими значениями
+     (instance=book во view). -->
+<form method="post" class="card p-4 shadow-sm">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+    {% for field in form %}
+        <div class="mb-3">
+            <label class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <!-- 4 лаб: показываем ошибки валидации рядом с полем -->
+                <div class="text-danger small">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'books:files' %}?source=db" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

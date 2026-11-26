@@ -117,7 +117,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
-
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -137,3 +137,14 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 ALLOWED_UPLOAD_EXTENSIONS = ['.json', '.xml']
 MAX_UPLOAD_SIZE = 5 * 1024 * 1024   # 5 MB
+
+# 4 лаб: для деплоя — читаем из переменных окружения.
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+CSRF_TRUSTED_ORIGINS = os.environ.get('CSRF_TRUSTED_ORIGINS', '').split(',') if os.environ.get('CSRF_TRUSTED_ORIGINS') else []
+
+# 4 лаб (для whitenoise/статики на хостинге):
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+
+

@@ -1,14 +1,25 @@
 {% extends 'books/base.html' %}
 {% block content %}
-<h1>Все файлы</h1>
+<h1>Данные</h1>
 
+<!-- 4 лаб: переключатель источника — файлы или БД.
+     active подсвечивает текущий выбор. -->
+<div class="btn-group mb-3" role="group">
+    <a href="?source=files" class="btn btn-outline-primary {% if source == 'files' %}active{% endif %}">Файлы JSON/XML</a>
+    <a href="?source=db"    class="btn btn-outline-primary {% if source == 'db' %}active{% endif %}">База данных</a>
+</div>
+
+<!-- Если файлов нет — сообщение -->
 {% if not files %}
-    <p><strong>На сервере нет ни одного файла.</strong></p>
+    <div class="alert alert-info">На сервере нет ни одного файла JSON/XML.</div>
 {% else %}
+    <!-- 4 лаб: карточки файлов через Bootstrap -->
     {% for f in files %}
-        <div class="file">
-            <h3>{{ f.name }}</h3>
-            <pre>{{ f.content }}</pre>
+        <div class="card mb-3">
+            <div class="card-header">{{ f.name }}</div>
+            <div class="card-body">
+                <pre class="mb-0" style="white-space:pre-wrap">{{ f.content }}</pre>
+            </div>
         </div>
     {% endfor %}
 {% endif %}
