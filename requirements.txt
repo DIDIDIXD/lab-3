@@ -1,4 +1,4 @@
-# 4 лаб: зависимости для хостинга
 Django>=5.0,<6.2
 gunicorn
 whitenoise
+psycopg2-binary
